@@ -2,7 +2,7 @@
 
 This is a portable library design, not a deployment or network architecture. The Python reference oracle defines testable draft behavior; Rust should implement the same specification rather than invent another dialect.
 
-The workspace contains `gp-core` with the canonical model and registry validation and `gp-syntax` with `parse_a(&str)` and `encode_a(&[Record])`. Errors report a protocol code and, where available, a zero-based UTF-8 byte offset. Run `cargo test --workspace --locked` to check the shared GP-A fixtures, parser limits and generated cases against Python. Set `GP_PYTHON` to select the interpreter. Fuzzing and latency and allocation baselines are pending.
+The workspace contains `gp-core` with the canonical model and registry validation and `gp-syntax` with `parse_a(&str)` and `encode_a(&[Record])`. Errors report a protocol code and, where available, a zero-based UTF-8 byte offset. Run `cargo test --workspace --locked` to check the shared GP-A fixtures, parser limits and generated cases against Python. Set `GP_PYTHON` to select the interpreter. The differential suite also mutates fictional bodies with a fixed seed and verifies accepted records round-trip canonically. Run `cargo bench -p gp-syntax --bench gp_a --locked` to measure warm p50 and p95 parser and encoder latency. The harness samples independent operations after warmup, including result destruction. Continuous fuzzing, cold-start measurements and allocation baselines are pending.
 
 Workspace design:
 - gp-core: typed record/value, registry, error codes, limits, semantic validation.
