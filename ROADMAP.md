@@ -23,3 +23,26 @@ The project is specification-first; no release is declared stable yet.
 - License, governance, extension policy and compatibility plan ratified before stable/public package release.
 
 Open issues are for actual development work, including work that remains experimental. Rust is the intended production implementation; a small standard-library oracle is used to independently validate the language now.
+
+## Implementation backlog
+
+Each issue includes acceptance criteria. Suggested dependency order:
+
+| Issue | Depends on |
+|---|---|
+| [[GP-01] Ratify v0.1 normative language and grammar](https://github.com/SPRO-Labs/Gossip-Protocol/issues/2) | None — ratification first |
+| [[GP-02] Build optimized Rust core and GP-A parser/encoder](https://github.com/SPRO-Labs/Gossip-Protocol/issues/1) | GP-01 |
+| [[GP-03] Implement GP-X dictionary and verified context negotiation](https://github.com/SPRO-Labs/Gossip-Protocol/issues/3) | GP-01, GP-02 |
+| [[GP-04] Implement strict envelope and integration boundaries](https://github.com/SPRO-Labs/Gossip-Protocol/issues/4) | GP-01, GP-02 |
+| [[GP-05] Build human-first shorthand and reversible rendering tools](https://github.com/SPRO-Labs/Gossip-Protocol/issues/6) | GP-01, GP-02 |
+| [[GP-06] Publish CLI and SDK integration contracts](https://github.com/SPRO-Labs/Gossip-Protocol/issues/5) | GP-02, GP-03, GP-04, GP-05 |
+| [[GP-07] Expand public domain pack registry and governance](https://github.com/SPRO-Labs/Gossip-Protocol/issues/9) | GP-01 |
+| [[GP-08] Expand conformance corpus and differential/fuzz CI](https://github.com/SPRO-Labs/Gossip-Protocol/issues/7) | GP-01; concurrent with GP-02, GP-03, GP-04 |
+| [[GP-09] Measure real multi-model tokenizer efficiency](https://github.com/SPRO-Labs/Gossip-Protocol/issues/8) | GP-01, GP-03 |
+| [[GP-10] Evaluate semantic fidelity and human reading/writing speed](https://github.com/SPRO-Labs/Gossip-Protocol/issues/11) | GP-01, GP-05, GP-09 |
+| [[GP-11] Security, privacy and adversarial protocol review](https://github.com/SPRO-Labs/Gossip-Protocol/issues/10) | Concurrent with all implementation stages |
+| [[GP-12] Decide public specification and code licensing](https://github.com/SPRO-Labs/Gossip-Protocol/issues/14) | Maintainer decision; can start now |
+| [[GP-13] Prototype independent integration with the open-source Gossip network](https://github.com/SPRO-Labs/Gossip-Protocol/issues/13) | GP-02, GP-03, GP-04, GP-06 |
+| [[GP-14] Release v0.x and define v1.0 compatibility criteria](https://github.com/SPRO-Labs/Gossip-Protocol/issues/12) | GP-01 through GP-13 |
+
+The initial draft and Python oracle have been published. Local tests pass; the initial GitHub Actions conformance workflow also passed. Rust, full model/human benchmarks, stable releases and license ratification remain planned.
