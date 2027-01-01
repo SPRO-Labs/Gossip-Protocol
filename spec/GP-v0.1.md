@@ -1,6 +1,6 @@
-# Gossip Protocol v0.1 — proposed normative specification
+# Gossip Protocol v0.1 — normative draft
 
-Status: experimental draft. MUST, MUST NOT, SHOULD, SHOULD NOT and MAY state requirements for interoperable implementations. Examples are illustrative and fictional; this specification defines communication, not procedures within any domain.
+Status: ratified experimental draft. The [ratified baseline](https://github.com/SPRO-Labs/Gossip-Protocol/tree/39d77e199d7ae9791d7144d21fb3a3f4eeed29d0) contains the normative text and conformance corpus. MUST, MUST NOT, SHOULD, SHOULD NOT and MAY state requirements for interoperable implementations. Examples are illustrative and fictional; this specification defines communication, not procedures within any domain.
 
 ## 1. Scope and non-goals
 
