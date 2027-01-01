@@ -1,6 +1,6 @@
 # Roadmap
 
-The project is specification-first; no release is declared stable yet.
+The experimental GP v0.1 draft was ratified on 2027-01-01 at [`39d77e1`](https://github.com/SPRO-Labs/Gossip-Protocol/tree/39d77e199d7ae9791d7144d21fb3a3f4eeed29d0). The ratified specification, grammar, registry and envelope schema are the baseline for the Rust implementation. Stable release gates remain below.
 
 | Stage | Deliverable | Exit gate |
 |---|---|---|
@@ -30,7 +30,7 @@ Each issue includes acceptance criteria. Suggested dependency order:
 
 | Issue | Depends on |
 |---|---|
-| [[GP-01] Ratify v0.1 normative language and grammar](https://github.com/SPRO-Labs/Gossip-Protocol/issues/2) | None — ratification first |
+| [[GP-01] Ratify v0.1 normative language and grammar](https://github.com/SPRO-Labs/Gossip-Protocol/issues/2) | Completed at `39d77e1` |
 | [[GP-02] Build optimized Rust core and GP-A parser/encoder](https://github.com/SPRO-Labs/Gossip-Protocol/issues/1) | GP-01 |
 | [[GP-03] Implement GP-X dictionary and verified context negotiation](https://github.com/SPRO-Labs/Gossip-Protocol/issues/3) | GP-01, GP-02 |
 | [[GP-04] Implement strict envelope and integration boundaries](https://github.com/SPRO-Labs/Gossip-Protocol/issues/4) | GP-01, GP-02 |
@@ -45,4 +45,4 @@ Each issue includes acceptance criteria. Suggested dependency order:
 | [[GP-13] Prototype independent integration with the open-source Gossip network](https://github.com/SPRO-Labs/Gossip-Protocol/issues/13) | GP-02, GP-03, GP-04, GP-06 |
 | [[GP-14] Release v0.x and define v1.0 compatibility criteria](https://github.com/SPRO-Labs/Gossip-Protocol/issues/12) | GP-01 through GP-13 |
 
-The initial draft and Python oracle have been published. Local tests pass; the initial GitHub Actions conformance workflow also passed. Rust, full model/human benchmarks, stable releases and license ratification remain planned.
+The Python oracle and cross-domain conformance tests passed at the ratified revision. The Rust workspace is next, followed by the integration and measurement gates in dependency order. License selection remains a maintainer decision before publication.
