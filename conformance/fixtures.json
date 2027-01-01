@@ -1,0 +1,105 @@
+{
+  "v": "0.1",
+  "a_valid": [
+    {
+      "id": "typed-observation",
+      "body": "obs stock=120{src=\"urn:example:count:7\"}; lim stock=100{op=ge}",
+      "expected": [
+        {"k":"obs","s":"stock","v":{"t":"num","v":"120"},"a":{"src":{"t":"str","v":"urn:example:count:7"}}},
+        {"k":"lim","s":"stock","v":{"t":"num","v":"100"},"a":{"op":{"t":"str","v":"ge"}}}
+      ]
+    },
+    {
+      "id": "quantity-and-uncertainty",
+      "body": "est length=12.50[mm]{conf=0.80,uncert=0.10[mm]}",
+      "expected": [
+        {"k":"est","s":"length","v":{"t":"qty","v":"12.50","u":"mm"},"a":{"conf":{"t":"num","v":"0.80"},"uncert":{"t":"qty","v":"0.10","u":"mm"}}}
+      ]
+    },
+    {
+      "id": "literal-types",
+      "body": "note data=(true,false,null,\"true\",\"null\",1.0,\"1.0\",(),(a,b))",
+      "expected": [
+        {"k":"note","s":"data","v":{"t":"list","v":[{"t":"bool","v":true},{"t":"bool","v":false},{"t":"null"},{"t":"str","v":"true"},{"t":"str","v":"null"},{"t":"num","v":"1.0"},{"t":"str","v":"1.0"},{"t":"list","v":[]},{"t":"list","v":[{"t":"str","v":"a"},{"t":"str","v":"b"}]}]},"a":{}}
+      ]
+    },
+    {
+      "id": "dependency-direction",
+      "body": "dep shipment=inspection; gate release=signoff;",
+      "expected": [
+        {"k":"dep","s":"shipment","v":{"t":"str","v":"inspection"},"a":{}},
+        {"k":"gate","s":"release","v":{"t":"str","v":"signoff"},"a":{}}
+      ]
+    },
+    {
+      "id": "approval-not-ack",
+      "body": "appr review=requested{scope=\"review only\"}; ack message=received",
+      "expected": [
+        {"k":"appr","s":"review","v":{"t":"str","v":"requested"},"a":{"scope":{"t":"str","v":"review only"}}},
+        {"k":"ack","s":"message","v":{"t":"str","v":"received"},"a":{}}
+      ]
+    },
+    {
+      "id":"unicode-extension",
+      "body":"note \"résumé\"=\"結果\"{local.tag=\"示例\"}",
+      "expected":[{"k":"note","s":"résumé","v":{"t":"str","v":"結果"},"a":{"local.tag":{"t":"str","v":"示例"}}}]
+    },
+    {
+      "id":"quoted-delimiter",
+      "body":"note data=\"literal; dep x=y {a=b}\"",
+      "expected":[{"k":"note","s":"data","v":{"t":"str","v":"literal; dep x=y {a=b}"},"a":{}}]
+    },
+    {
+      "id":"scope-preserved",
+      "body":"auth release=denied{authority=reviewer,scope=\"sample release\"}",
+      "expected":[{"k":"auth","s":"release","v":{"t":"str","v":"denied"},"a":{"authority":{"t":"str","v":"reviewer"},"scope":{"t":"str","v":"sample release"}}}]
+    },
+    {
+      "id":"namespaced-kind",
+      "body":"example.event record=completed",
+      "expected":[{"k":"example.event","s":"record","v":{"t":"str","v":"completed"},"a":{}}]
+    },
+    {
+      "id":"failed-validation",
+      "body":"val semiconductor.verification=fail{why=\"fictional example\"}",
+      "expected":[{"k":"val","s":"semiconductor.verification","v":{"t":"str","v":"fail"},"a":{"why":{"t":"str","v":"fictional example"}}}]
+    }
+  ],
+  "a_invalid": [
+    {"id":"empty","body":"","code":"E_SYNTAX"},
+    {"id":"trailing-garbage","body":"obs x=3 garbage","code":"E_SYNTAX"},
+    {"id":"duplicate-attribute","body":"obs x=3{src=a,src=b}","code":"E_FIELD"},
+    {"id":"unknown-kind","body":"invented x=3","code":"E_FIELD"},
+    {"id":"unknown-attr","body":"obs x=3{invented=b}","code":"E_FIELD"},
+    {"id":"bad-leading-zero","body":"obs x=03","code":"E_SYNTAX"},
+    {"id":"missing-unit","body":"obs x=3[]","code":"E_SYNTAX"},
+    {"id":"bad-decimal","body":"obs x=3.","code":"E_SYNTAX"},
+    {"id":"bad-confidence","body":"obs x=3{conf=1.1}","code":"E_SEMANTICS"},
+    {"id":"wrong-type","body":"obs x=3{src=2}","code":"E_TYPE"},
+    {"id":"approval-no-scope","body":"appr x=granted","code":"E_SEMANTICS"},
+    {"id":"auth-no-authority","body":"auth x=granted{scope=x}","code":"E_SEMANTICS"},
+    {"id":"bogus-validation","body":"val x=maybe","code":"E_SEMANTICS"},
+    {"id":"ambiguous-dep","body":"dep x=(a,b)","code":"E_SEMANTICS"},
+    {"id":"alias-in-a","body":"dep x=$1","code":"E_ALIAS"},
+    {"id":"empty-subject","body":"note \"\"=text","code":"E_SEMANTICS"},
+    {"id":"double-semicolon","body":"note x=y;;","code":"E_SYNTAX"},
+    {"id":"empty-attr","body":"note x=y{}","code":"E_SYNTAX"},
+    {"id":"invalid-surrogate","body":"note x=\"\\ud800\"","code":"E_SYNTAX"}
+  ],
+  "dictionary": {"v":"0.1","id":"example","entries":{"1":"inspection","2":"dispatch","3":"true","4":"granted","5":"review only","6":"pass","7":"urn:example:report:17","8":"reviewer"}},
+  "x_valid": [
+    {"id":"dep","body":"dep $2=$1","a":"dep dispatch=inspection"},
+    {"id":"alias-string-not-bool","body":"note data=$3","a":"note data=\"true\""},
+    {"id":"source-alias","body":"obs count=1{src=$7}","a":"obs count=1{src=\"urn:example:report:17\"}"},
+    {"id":"literal-dollar","body":"note x=\"$1\"","a":"note x=\"$1\""},
+    {"id":"nested-list","body":"note x=($1,($2,$3))","a":"note x=(inspection,(dispatch,\"true\"))"}
+  ],
+  "x_invalid": [
+    {"id":"missing-alias","body":"dep $2=$99","code":"E_ALIAS"},
+    {"id":"approval-value-compression","body":"appr review=$4{scope=\"review only\"}","code":"E_ALIAS"},
+    {"id":"approval-scope-compression","body":"appr review=granted{scope=$5}","code":"E_ALIAS"},
+    {"id":"approval-subject-compression","body":"appr $2=granted{scope=\"review only\"}","code":"E_ALIAS"},
+    {"id":"validation-compression","body":"val check=$6","code":"E_ALIAS"},
+    {"id":"authority-compression","body":"auth x=granted{scope=x,authority=$8}","code":"E_ALIAS"}
+  ]
+}

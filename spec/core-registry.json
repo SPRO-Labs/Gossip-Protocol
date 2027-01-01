@@ -1,0 +1,83 @@
+{
+  "v": "0.1",
+  "kinds": {
+    "obj": "objective",
+    "req": "requirement",
+    "hyp": "hypothesis",
+    "obs": "observation",
+    "ev": "evidence",
+    "dec": "decision",
+    "dep": "dependency",
+    "lim": "constraint",
+    "risk": "risk",
+    "est": "estimate",
+    "val": "validation",
+    "res": "result",
+    "act": "action",
+    "ask": "question",
+    "ack": "acknowledgment",
+    "appr": "approval claim",
+    "auth": "authorization claim",
+    "ref": "reference",
+    "note": "note",
+    "rev": "review",
+    "chg": "change",
+    "issue": "issue",
+    "next": "next step",
+    "sup": "supersession",
+    "gate": "gate"
+  },
+  "attributes": {
+    "src": "source pointer",
+    "scope": "explicit scope",
+    "owner": "responsible party",
+    "authority": "claimed authorizing party",
+    "rev_id": "artifact revision",
+    "state": "stated status",
+    "basis": "basis of claim",
+    "op": "comparison operator",
+    "date": "date as stated",
+    "id": "correlation identifier",
+    "prio": "priority",
+    "conf": "confidence from 0 to 1",
+    "uncert": "explicit uncertainty",
+    "due": "due date or time as stated",
+    "ev": "evidence pointer",
+    "why": "reason",
+    "via": "method",
+    "target": "target",
+    "unit": "unit annotation; prefer typed quantity"
+  },
+  "enums": {
+    "validation": [
+      "pass",
+      "fail",
+      "partial",
+      "untested",
+      "unknown"
+    ],
+    "approval": [
+      "requested",
+      "granted",
+      "denied",
+      "revoked",
+      "unknown"
+    ],
+    "comparison": [
+      "eq",
+      "ne",
+      "lt",
+      "le",
+      "gt",
+      "ge"
+    ],
+    "priority": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "unknown"
+    ]
+  }
+}

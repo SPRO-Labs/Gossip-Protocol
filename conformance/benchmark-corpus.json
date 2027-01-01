@@ -1,0 +1,11 @@
+[
+  {"id":"software-1","domain":"software","english":"Pull request 14 is ready for review. Testing passed.","human":"PR 14: review requested. Tests passed.","a":"rev software.pr=requested{id=\"14\"}; val software.test=pass"},
+  {"id":"chip-1","domain":"semiconductor","english":"Design review is requested. Verification has not yet been tested.","human":"Design review requested. Verification untested.","a":"rev semiconductor.design=requested; val semiconductor.verification=untested"},
+  {"id":"mfg-1","domain":"manufacturing","english":"The inspection passed. Shipment requires sign-off.","human":"Inspection passed. Shipment needs sign-off.","a":"val manufacturing.inspection=pass; dep manufacturing.shipment=signoff"},
+  {"id":"research-1","domain":"research","english":"The source is urn:example:source:1. The research claim is untested.","human":"Source: urn:example:source:1. Claim untested.","a":"ref research.source=\"urn:example:source:1\"; val research.claim=untested"},
+  {"id":"finance-1","domain":"finance","english":"The financial forecast is an estimate of 1200 USD.","human":"Forecast estimate: 1200 USD.","a":"est finance.forecast=1200[USD]"},
+  {"id":"ops-1","domain":"operations","english":"Delivery needs approval. Approval for delivery has been requested, not granted.","human":"Delivery needs approval. Approval requested.","a":"dep operations.delivery=approval; appr delivery=requested{scope=delivery}"},
+  {"id":"science-1","domain":"science","english":"A hypothesis has been proposed. Replication is required.","human":"Hypothesis proposed; replication required.","a":"hyp science.hypothesis=proposed; req science.replication=required"},
+  {"id":"general-1","domain":"general","english":"Review is complete. Prepare the handoff next.","human":"Review complete. Next: prepare handoff.","a":"rev general.review=completed; next handoff=prepare"},
+  {"id":"generic-2","domain":"general","english":"Estimated duration is 6 days with uncertainty of 1 day; observed duration is 7 days, per urn:example:record:2.","human":"Estimate: 6 days, uncertainty 1 day. Observed: 7 days; source urn:example:record:2.","a":"est duration=6[day]{uncert=1[day]}; obs duration=7[day]{src=\"urn:example:record:2\"}"}
+]

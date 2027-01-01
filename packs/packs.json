@@ -1,0 +1,100 @@
+[
+  {
+    "id": "software",
+    "version": "0.1.0",
+    "terms": {
+      "software.pr": "pull request",
+      "software.build": "build artifact",
+      "software.test": "test activity",
+      "software.release": "release milestone",
+      "software.review": "review activity"
+    }
+  },
+  {
+    "id": "semiconductor",
+    "version": "0.1.0",
+    "terms": {
+      "semiconductor.design": "design artifact",
+      "semiconductor.layout": "layout artifact",
+      "semiconductor.verification": "verification activity",
+      "semiconductor.timing": "timing review topic",
+      "semiconductor.signoff": "sign-off milestone"
+    }
+  },
+  {
+    "id": "manufacturing",
+    "version": "0.1.0",
+    "terms": {
+      "manufacturing.batch": "production batch identifier",
+      "manufacturing.quality": "quality review",
+      "manufacturing.supplier": "supplier reference",
+      "manufacturing.inspection": "inspection activity",
+      "manufacturing.shipment": "shipment milestone"
+    }
+  },
+  {
+    "id": "science",
+    "version": "0.1.0",
+    "terms": {
+      "science.experiment": "experiment identifier",
+      "science.specimen": "sample identifier",
+      "science.hypothesis": "hypothesis subject",
+      "science.replication": "replication activity",
+      "science.protocol": "documented research protocol"
+    }
+  },
+  {
+    "id": "finance",
+    "version": "0.1.0",
+    "terms": {
+      "finance.forecast": "forecast artifact",
+      "finance.estimate": "estimated value",
+      "finance.cashflow": "cash flow topic",
+      "finance.assumption": "stated assumption",
+      "finance.review": "financial review activity"
+    }
+  },
+  {
+    "id": "operations",
+    "version": "0.1.0",
+    "terms": {
+      "operations.owner": "responsible party",
+      "operations.milestone": "milestone identifier",
+      "operations.handoff": "handoff activity",
+      "operations.approval": "approval topic",
+      "operations.delivery": "delivery milestone"
+    }
+  },
+  {
+    "id": "general",
+    "version": "0.1.0",
+    "terms": {
+      "general.task": "task identifier",
+      "general.objective": "objective topic",
+      "general.review": "review activity",
+      "general.evidence": "evidence item",
+      "general.decision": "decision topic"
+    }
+  },
+  {
+    "id": "design",
+    "version": "0.1.0",
+    "terms": {
+      "design.draft": "draft artifact",
+      "design.revision": "revision identifier",
+      "design.feedback": "feedback topic",
+      "design.signoff": "sign-off milestone"
+    }
+  },
+  {
+    "id": "research",
+    "version": "0.1.0",
+    "terms": {
+      "research.source": "source pointer",
+      "research.claim": "claim subject",
+      "research.evidence": "evidence item",
+      "research.finding": "finding subject",
+      "research.uncertainty": "uncertainty topic"
+    }
+  }
+]

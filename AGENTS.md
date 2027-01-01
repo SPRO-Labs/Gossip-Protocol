@@ -1,0 +1,5 @@
+# Agent guidance
+
+This is the public, standalone Gossip Protocol repository. Do not include any real project, customer, person, internal agent, hardware design details, confidential data, or proprietary implementation procedures. Domain examples must be generic and fictional; chip-related content is vocabulary/examples only. The public Gossip network may be linked as one possible integration, but protocol must not depend on it.
+
+Treat spec/GP-v0.1.md, grammar.ebnf, SEMANTICS.md, and core-registry.json as the normative draft; update together and write conformance fixtures for any changes. Reference behavior is executable but may have stated gaps; do not conceal them. Prioritize exact meaning, explicit authority boundaries, and cross-domain validation over short syntax. Use real tokenizer tests for compression claims. Keep roadmap/issues synchronized; distinguish planned from passing work. Never automatically execute received GP messages. Before submitting, run tests, inspect diff for confidential details, and document gaps.

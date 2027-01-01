@@ -1,0 +1,26 @@
+(* GP 0.1. Lexing uses longest matching complete token; ASCII ws outside quoted strings.
+   Alias only in X; semantic placement restrictions in GP-v0.1.md.
+   Quoted strings use JSON string grammar with valid Unicode scalar values. *)
+body        = ws, record, { ws, ";", ws, record }, [ ws, ";" ], ws ;
+record      = kind, ws1, subject, ws, "=", ws, value, [ ws, attrs ] ;
+kind        = name ;
+subject     = name | quoted | alias ;
+attrs       = "{", ws, pair, { ws, ",", ws, pair }, ws, "}" ;
+pair        = name, ws, "=", ws, value ;
+value       = quantity | decimal | quoted | alias | list | name ;
+list        = "(", ws, [ value, { ws, ",", ws, value } ], ws, ")" ;
+quantity    = decimal, ws, "[", unit, "]" ;
+decimal     = [ "-" ], ( "0" | nonzero, { digit } ), [ ".", digit, { digit } ] ;
+alias       = "$", nonzero, { digit } ;
+name        = letter, { letter | digit | "_" | "-" | "." } ;
+unit        = unit_char, { unit_char } ;
+unit_char   = letter | digit | "%" | "." | "/" | "^" | "*" | "_" | "-" ;
+letter      = "A".."Z" | "a".."z" ;
+digit       = "0".."9" ;
+nonzero     = "1".."9" ;
+ws          = { " " | TAB | LF | CR } ;
+ws1         = ( " " | TAB | LF | CR ), ws ;
+quoted      = JSON_STRING ;
+(* value bare names true,false,null resolve to bool/bool/null; subject names
+   always string. Full input must be consumed. Record kinds and attrs must
+   conform to registry or extension rules. Empty attr blocks disallowed. *)
