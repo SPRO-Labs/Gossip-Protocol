@@ -56,8 +56,13 @@
     },
     {
       "id":"namespaced-kind",
-      "body":"example.event record=completed",
-      "expected":[{"k":"example.event","s":"record","v":{"t":"str","v":"completed"},"a":{}}]
+      "body":"example-2.event record=completed{other.Stage.v2=(-0.00,1.0,1)}",
+      "expected":[{"k":"example-2.event","s":"record","v":{"t":"str","v":"completed"},"a":{"other.Stage.v2":{"t":"list","v":[{"t":"num","v":"-0.00"},{"t":"num","v":"1.0"},{"t":"num","v":"1"}]}}}]
+    },
+    {
+      "id":"ascii-whitespace",
+      "body":"\tobs\rstock = 1 \r\n;\n",
+      "expected":[{"k":"obs","s":"stock","v":{"t":"num","v":"1"},"a":{}}]
     },
     {
       "id":"failed-validation",
@@ -71,6 +76,9 @@
     {"id":"duplicate-attribute","body":"obs x=3{src=a,src=b}","code":"E_FIELD"},
     {"id":"unknown-kind","body":"invented x=3","code":"E_FIELD"},
     {"id":"unknown-attr","body":"obs x=3{invented=b}","code":"E_FIELD"},
+    {"id":"invalid-namespace-case","body":"Example.event record=completed","code":"E_FIELD"},
+    {"id":"invalid-local-name","body":"obs x=3{example.9=b}","code":"E_FIELD"},
+    {"id":"non-ascii-whitespace","body":"obs\u00a0x=1","code":"E_SYNTAX"},
     {"id":"bad-leading-zero","body":"obs x=03","code":"E_SYNTAX"},
     {"id":"missing-unit","body":"obs x=3[]","code":"E_SYNTAX"},
     {"id":"bad-decimal","body":"obs x=3.","code":"E_SYNTAX"},
