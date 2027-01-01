@@ -68,3 +68,16 @@ fn bounded_input() {
     assert!(parse_a(&attrs(MAX_ATTR)).is_ok());
     assert_eq!(parse_a(&attrs(MAX_ATTR + 1)).unwrap_err().code, "E_LIMIT");
 }
+
+#[test]
+fn public_cross_domain_examples() {
+    for line in include_str!("../../../examples/EXAMPLES.md").lines() {
+        if !line.starts_with('|') {
+            continue;
+        }
+        if let Some(body) = line.split('`').nth(1) {
+            let records = parse_a(body).unwrap_or_else(|error| panic!("{body}: {error}"));
+            assert_eq!(parse_a(&encode_a(&records)).unwrap(), records);
+        }
+    }
+}

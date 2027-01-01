@@ -1,0 +1,1 @@
+auth dispatch=denied{scope=sample,authority=reviewer}

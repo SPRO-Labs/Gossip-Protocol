@@ -15,3 +15,16 @@ Threats and required handling:
 - Audit: retain original envelope, dictionary digest/revision, canonical expansion, source pointers, identity checks, and any later correction/supersession; retention and encryption follow application policy.
 
 Never claim GP provides encryption, provenance authentication, authorization or truth verification. A transport/application can add such guarantees. If security- or safety-critical meaning cannot be preserved, use explicit expanded messages and require verification.
+
+## Experimental implementation checks
+
+| Boundary | Evidence in the repository |
+|---|---|
+| Body resource limits and malformed input | Both implementations check input bytes, record count, attributes and list depth. Shared fixtures cover full input consumption, malformed strings and strict ASCII separators. The Rust fuzz target checks full parse and canonical round trips. |
+| Envelope input | Python tests reject duplicate keys and out-of-range timestamps with protocol errors. Invalid input produces no partial records. |
+| Dictionary interpretation | Python checks the supplied identity and digest, restricts aliases in authority-bearing fields and expands each alias as a single string. The public fixtures exercise unknown aliases and mismatching context. |
+| Authority and ambiguity | Approval and authorization require explicit fields. Claim status and acknowledgment are distinct. Canonical round trips and human rendering tests preserve negative status, scope and units. |
+| Unknown vocabulary and references | Unknown qualified terms remain opaque. The parsers return typed data and perform zero retrieval, replay, identity, permission or execution actions. |
+| Integration responsibilities | An integration supplies authenticated identity, scoped retrieval, replay policy and independent authorization. Future executable bindings require their own boundary tests. |
+
+The public corpus and pack examples use fictional records. The experimental checks cover the in-process Python reference and the Rust GP-A parser. They establish parser behavior under the exercised cases. Transport behavior and production security depend on future implementation and review.

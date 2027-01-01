@@ -3,3 +3,6 @@ __pycache__/
 target/
 .venv/
 .DS_Store
+/fuzz/artifacts/
+/fuzz/corpus/
+/fuzz/coverage/

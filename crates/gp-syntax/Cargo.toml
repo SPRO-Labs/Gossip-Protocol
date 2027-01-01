@@ -10,3 +10,7 @@ serde_json.workspace = true
 
 [dev-dependencies]
 serde.workspace = true
+
+[[bench]]
+name = "gp_a"
+harness = false
