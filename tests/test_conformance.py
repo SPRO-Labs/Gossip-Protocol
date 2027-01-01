@@ -61,6 +61,35 @@ class Conformance(unittest.TestCase):
         big={"v":"0.1","id":"big","entries":{"1":"a"*40000}}
         self.error("E_LIMIT", parse_x, "note x=($1,$1)", big, "big", dictionary_digest(big))
 
+    def test_dictionary_limits(self):
+        empty = {"v": "0.1", "id": "sample", "entries": {}}
+        self.assertEqual(
+            parse_x("obs count=1", empty, empty["id"], dictionary_digest(empty)),
+            parse_a("obs count=1"),
+        )
+
+        entries = {str(index): f"term-{index}" for index in range(1, 4097)}
+        full = {**empty, "entries": entries}
+        dictionary_digest(full)
+        self.error("E_CONTEXT", dictionary_digest, {**full, "entries": {**entries, "4097": "extra"}})
+
+        boundary = {**empty, "entries": {"1": ""}}
+        overhead = len(compact_json(boundary).encode("utf-8"))
+        padding, remainder = divmod(1048576 - overhead, 2)
+        value = "é" * padding + "a" * remainder
+        dictionary_digest({**boundary, "entries": {"1": value}})
+        self.error("E_LIMIT", dictionary_digest, {**boundary, "entries": {"1": value + "a"}})
+
+    def test_expanded_body_byte_limit(self):
+        prefix = 'note x="'
+        value = "é" * ((65536 - len(prefix) - 1) // 2) + "a"
+        literal = prefix + value + '"'
+        self.assertEqual(len(literal.encode("utf-8")), 65536)
+        dictionary = {"v": "0.1", "id": "sample", "entries": {"1": value, "2": value + "a"}}
+        digest = dictionary_digest(dictionary)
+        self.assertEqual(parse_x("note x=$1", dictionary, "sample", digest), parse_a(literal))
+        self.error("E_LIMIT", parse_x, "note x=$2", dictionary, "sample", digest)
+
     def test_envelope(self):
         a={"v":"0.1","mode":"A","id":"sample","body":"dep dispatch=inspection"}
         x={**a,"mode":"X","context":{"id":D["id"],"digest":DIGEST},"body":"dep $2=$1"}
@@ -70,6 +99,8 @@ class Conformance(unittest.TestCase):
         self.error("E_MODE", validate_envelope, {**a,"mode":"H"})
         self.error("E_CONTEXT", validate_envelope, {**a,"context":x["context"]})
         self.error("E_FIELD", validate_envelope, {**a,"extra":True})
+        self.assertEqual(validate_envelope({**a, "id": "é" * 256}), validate_envelope(a))
+        self.error("E_LIMIT", validate_envelope, {**a, "id": "é" * 257})
         self.error("E_FIELD", strict_json, '{"v":"0.1","v":"9.9"}')
         self.error("E_TYPE", validate_envelope, {**a,"created_at":"tomorrow"})
         self.assertEqual(validate_envelope({**a,"created_at":"2027-01-01T12:00:00.01Z","packs":["science@0.1.0"]}),validate_envelope(a))

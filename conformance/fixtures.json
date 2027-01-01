@@ -65,6 +65,11 @@
       "expected":[{"k":"obs","s":"stock","v":{"t":"num","v":"1"},"a":{}}]
     },
     {
+      "id":"date-and-due-as-stated",
+      "body":"req dispatch=inspection{date=\"after intake\",due=\"2030-07-01\"}",
+      "expected":[{"k":"req","s":"dispatch","v":{"t":"str","v":"inspection"},"a":{"date":{"t":"str","v":"after intake"},"due":{"t":"str","v":"2030-07-01"}}}]
+    },
+    {
       "id":"failed-validation",
       "body":"val semiconductor.verification=fail{why=\"fictional example\"}",
       "expected":[{"k":"val","s":"semiconductor.verification","v":{"t":"str","v":"fail"},"a":{"why":{"t":"str","v":"fictional example"}}}]

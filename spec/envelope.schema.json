@@ -27,7 +27,8 @@
     "body": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 65536
+      "maxLength": 65536,
+      "description": "The decoded body is limited to 65536 UTF-8 bytes by GP v0.1."
     },
     "thread": {
       "type": "string",
@@ -47,7 +48,8 @@
     },
     "created_at": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "RFC 3339 date-time with seconds in 00-59. Apply the GP v0.1 calendar and offset checks."
     },
     "packs": {
       "type": "array",
