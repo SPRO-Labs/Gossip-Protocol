@@ -105,6 +105,7 @@
     {"id":"alias-string-not-bool","body":"note data=$3","a":"note data=\"true\""},
     {"id":"source-alias","body":"obs count=1{src=$7}","a":"obs count=1{src=\"urn:example:report:17\"}"},
     {"id":"literal-dollar","body":"note x=\"$1\"","a":"note x=\"$1\""},
+    {"id":"validation-subject","body":"val $2=fail","a":"val dispatch=fail"},
     {"id":"nested-list","body":"note x=($1,($2,$3))","a":"note x=(inspection,(dispatch,\"true\"))"}
   ],
   "x_invalid": [
@@ -113,7 +114,11 @@
     {"id":"approval-scope-compression","body":"appr review=granted{scope=$5}","code":"E_ALIAS"},
     {"id":"approval-subject-compression","body":"appr $2=granted{scope=\"review only\"}","code":"E_ALIAS"},
     {"id":"validation-compression","body":"val check=$6","code":"E_ALIAS"},
-    {"id":"authority-compression","body":"auth x=granted{scope=x,authority=$8}","code":"E_ALIAS"}
+    {"id":"authority-compression","body":"auth x=granted{scope=x,authority=$8}","code":"E_ALIAS"},
+    {"id":"authorization-subject-compression","body":"auth $2=denied{scope=x,authority=reviewer}","code":"E_ALIAS"},
+    {"id":"status-metadata-compression","body":"act x=review{state=$4}","code":"E_ALIAS"},
+    {"id":"comparison-metadata-compression","body":"lim x=5{op=$1}","code":"E_ALIAS"},
+    {"id":"nested-validation-alias","body":"val x=(($6))","code":"E_ALIAS"}
   ],
   "created_at_valid": [
     {"id":"positive-offset-minute-max","timestamp":"2026-01-01T00:00:00+00:59"},
