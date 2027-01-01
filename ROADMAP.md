@@ -45,4 +45,4 @@ Each issue includes acceptance criteria. Suggested dependency order:
 | [[GP-13] Prototype independent integration with the open-source Gossip network](https://github.com/SPRO-Labs/Gossip-Protocol/issues/13) | GP-02, GP-03, GP-04, GP-06 |
 | [[GP-14] Release v0.x and define v1.0 compatibility criteria](https://github.com/SPRO-Labs/Gossip-Protocol/issues/12) | GP-01 through GP-13 |
 
-The Python oracle and cross-domain conformance tests passed at the ratified revision. The Rust workspace is next, followed by the integration and measurement gates in dependency order. License selection remains a maintainer decision before publication.
+The Python oracle and cross-domain conformance tests passed at the ratified revision. The Rust GP-A workspace starts stage 2 with shared fixtures and Python differential tests. The stage 2 exit gate still requires fuzz coverage, performance baselines and a stable API. License selection remains a maintainer decision before publication.

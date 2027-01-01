@@ -1,0 +1,12 @@
+[package]
+name = "gp-syntax"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+gp-core = { path = "../gp-core" }
+serde_json.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
