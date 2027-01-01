@@ -101,5 +101,31 @@
     {"id":"approval-subject-compression","body":"appr $2=granted{scope=\"review only\"}","code":"E_ALIAS"},
     {"id":"validation-compression","body":"val check=$6","code":"E_ALIAS"},
     {"id":"authority-compression","body":"auth x=granted{scope=x,authority=$8}","code":"E_ALIAS"}
+  ],
+  "created_at_valid": [
+    {"id":"positive-offset-minute-max","timestamp":"2026-01-01T00:00:00+00:59"},
+    {"id":"negative-offset-hour-and-minute-max","timestamp":"2026-01-01T00:00:00-23:59"},
+    {"id":"unknown-local-offset","timestamp":"2026-01-01T00:00:00-00:00"},
+    {"id":"leap-century-lowercase-and-fraction","timestamp":"2000-02-29t23:59:59.0123456789z"},
+    {"id":"four-digit-year-min","timestamp":"0000-02-29T00:00:00Z"}
+  ],
+  "created_at_invalid": [
+    {"id":"positive-offset-minute-overflow","timestamp":"2026-01-01T00:00:00+00:60","code":"E_TYPE"},
+    {"id":"negative-offset-minute-overflow","timestamp":"2026-01-01T00:00:00-00:60","code":"E_TYPE"},
+    {"id":"offset-minute-overflow-with-hour","timestamp":"2026-01-01T00:00:00+01:99","code":"E_TYPE"},
+    {"id":"offset-hour-overflow","timestamp":"2026-01-01T00:00:00+24:00","code":"E_TYPE"},
+    {"id":"non-leap-century","timestamp":"1900-02-29T00:00:00Z","code":"E_TYPE"},
+    {"id":"month-day-overflow","timestamp":"2026-04-31T00:00:00Z","code":"E_TYPE"},
+    {"id":"hour-overflow","timestamp":"2026-01-01T24:00:00Z","code":"E_TYPE"},
+    {"id":"minute-overflow","timestamp":"2026-01-01T00:60:00Z","code":"E_TYPE"},
+    {"id":"leap-second-excluded","timestamp":"2016-12-31T23:59:60Z","code":"E_TYPE"},
+    {"id":"non-ascii-fraction","timestamp":"2026-01-01T00:00:00.١Z","code":"E_TYPE"},
+    {"id":"empty-fraction","timestamp":"2026-01-01T00:00:00.Z","code":"E_TYPE"},
+    {"id":"comma-fraction","timestamp":"2026-01-01T00:00:00,1Z","code":"E_TYPE"},
+    {"id":"no-zone","timestamp":"2026-01-01T00:00:00","code":"E_TYPE"},
+    {"id":"offset-without-colon","timestamp":"2026-01-01T00:00:00+0059","code":"E_TYPE"},
+    {"id":"offset-with-seconds","timestamp":"2026-01-01T00:00:00+00:59:00","code":"E_TYPE"},
+    {"id":"space-separator","timestamp":"2026-01-01 00:00:00Z","code":"E_TYPE"},
+    {"id":"trailing-newline","timestamp":"2026-01-01T00:00:00Z\n","code":"E_TYPE"}
   ]
 }

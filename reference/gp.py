@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from calendar import monthrange
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -22,6 +22,11 @@ ALIAS = re.compile(r"\$[1-9][0-9]*")
 KEY = re.compile(r"[1-9][0-9]*")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 PACK = re.compile(r"[a-z][a-z0-9-]*@[0-9]+\.[0-9]+\.[0-9]+")
+RFC3339 = re.compile(
+    r"([0-9]{4})-(0[1-9]|1[0-2])-([0-9]{2})"
+    r"[Tt](?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]"
+    r"(?:\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])"
+)
 WS = " \t\r\n"
 MAX_BODY = 65536
 MAX_RECORDS = 256
@@ -367,12 +372,11 @@ def validate_envelope(envelope, dictionary=None):
     if len(envelope["id"]) > 256:
         fail("E_LIMIT", "message ID too long")
     if "created_at" in envelope:
-        date = envelope["created_at"]
-        try:
-            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})", date):
-                raise ValueError()
-            datetime.fromisoformat(re.sub(r"\.\d+", "", date).upper().replace("Z", "+00:00"))
-        except ValueError:
+        timestamp = RFC3339.fullmatch(envelope["created_at"])
+        if timestamp is None:
+            fail("E_TYPE", "invalid date-time")
+        year, month, day = map(int, timestamp.groups())
+        if not 1 <= day <= monthrange(year, month)[1]:
             fail("E_TYPE", "invalid date-time")
     if "packs" in envelope:
         packs = envelope["packs"]
