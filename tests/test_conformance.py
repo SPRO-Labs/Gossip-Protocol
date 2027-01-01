@@ -61,6 +61,13 @@ class Conformance(unittest.TestCase):
         big={"v":"0.1","id":"big","entries":{"1":"a"*40000}}
         self.error("E_LIMIT", parse_x, "note x=($1,$1)", big, "big", dictionary_digest(big))
 
+    def test_canonical_full_body(self):
+        prefix = 'note x=y;note y="'
+        body = prefix + "a " * ((65536 - len(prefix) - 1) // 2) + '"'
+        self.assertEqual(len(body), 65536)
+        records = parse_a(body)
+        self.assertEqual(encode_a(records), body)
+
     def test_dictionary_limits(self):
         empty = {"v": "0.1", "id": "sample", "entries": {}}
         self.assertEqual(

@@ -340,7 +340,8 @@ def encode(records, reverse):
         if a:
             record += "{" + ",".join(key + "=" + encode_value(a[key], reverse, key not in CRITICAL_KEYS) for key in sorted(a)) + "}"
         out.append(record)
-    return "; ".join(out)
+    result = "; ".join(out)
+    return ";".join(out) if len(utf8(result)) > MAX_BODY else result
 
 def encode_a(records):
     return encode(records, {})

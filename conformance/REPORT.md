@@ -23,4 +23,14 @@ cp fuzz/seeds/* "$corpus/"
 cargo +nightly fuzz run gp_a "$corpus" -- -seed=231 -runs=10000 -max_len=65537
 ```
 
-The Rust coverage here is GP-A body conformance. GP-X, envelope validation and human rendering are currently exercised by the Python reference. The benchmark measures the implementation on the executing machine and makes no cross-machine or token-savings claim.
+The Rust suite also runs the shared GP-X and timestamp fixtures, a pinned dictionary digest vector, mismatch and fallback tests, and CLI tests for human rendering and atomic errors. The fuzz target exercises A/X round trips and envelope validation. The benchmark measures the executing machine. Token efficiency and human comprehension require separate measurements.
+
+## Local dictionary overhead
+
+One aarch64 macOS run with Rust 1.90.0 used the fictional two-entry dictionary and the single-record dependency in the benchmark harness. Each operation had 200 warmups and 2,000 timed samples. Dictionary initialization measures per-session setup with an already-running process. Verify and parse uses an initialized dictionary.
+
+| Operation | p50 ns | p95 ns | Allocation requests | Requested bytes |
+|---|---:|---:|---:|---:|
+| Initialize dictionary | 2,541 | 2,791 | 39 | 5,334 |
+| Verify and parse GP-X | 292 | 333 | 7 | 557 |
+| Encode GP-X | 125 | 167 | 3 | 56 |

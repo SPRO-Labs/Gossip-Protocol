@@ -203,3 +203,8 @@ pub fn validate_record(record: &Record) -> Result<(), Error> {
     }
     Ok(())
 }
+
+/// Human-facing label for a core kind, or the exact qualified extension name.
+pub fn kind_label(kind: &str) -> &str {
+    registry().kinds.get(kind).map_or(kind, String::as_str)
+}
