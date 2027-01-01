@@ -69,7 +69,9 @@ def strict_json(text):
         out = json.loads(text, object_pairs_hook=pairs, parse_constant=lambda _: fail("E_SYNTAX", "invalid JSON constant"))
         utf8(compact_json(out))
         return out
-    except (json.JSONDecodeError, RecursionError):
+    except GPError:
+        raise
+    except (ValueError, RecursionError):
         fail("E_SYNTAX", "invalid JSON")
 
 def dictionary_digest(dictionary):
