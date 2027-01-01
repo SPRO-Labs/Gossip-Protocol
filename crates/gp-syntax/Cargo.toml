@@ -6,11 +6,16 @@ publish.workspace = true
 
 [dependencies]
 gp-core = { path = "../gp-core" }
-serde_json.workspace = true
-
-[dev-dependencies]
 serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2 = "0.10"
+regex = "1"
+
 
 [[bench]]
 name = "gp_a"
 harness = false
+
+[[bin]]
+name = "gp"
+path = "src/main.rs"

@@ -1,4 +1,4 @@
-use gp_syntax::{encode_a, parse_a};
+use gp_syntax::{encode_a, encode_x, parse_a, parse_x, Dictionary};
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::hint::black_box;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
@@ -99,6 +99,23 @@ fn main() {
     measure("encode 2 records", || encode_a(black_box(&sample_records)));
     measure("parse 256 records", || parse_a(black_box(&full)).unwrap());
     measure("encode 256 records", || encode_a(black_box(&full_records)));
+    let source = r#"{"v":"0.1","id":"sample","entries":{"1":"inspection","2":"shipment"}}"#;
+    let dictionary = Dictionary::from_json(source).unwrap();
+    let typed = parse_a("dep shipment=inspection").unwrap();
+    let compressed = encode_x(&typed, &dictionary);
+    measure("initialize dictionary", || {
+        Dictionary::from_json(black_box(source)).unwrap()
+    });
+    measure("verify and parse GP-X", || {
+        parse_x(
+            black_box(&compressed),
+            &dictionary,
+            dictionary.id(),
+            dictionary.digest(),
+        )
+        .unwrap()
+    });
+    measure("encode GP-X", || encode_x(black_box(&typed), &dictionary));
     measure("reject malformed string", || {
         parse_a(black_box(&malformed)).unwrap_err()
     });

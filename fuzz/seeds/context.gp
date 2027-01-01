@@ -1,0 +1,1 @@
+{"v":"0.1","mode":"X","id":"sample","body":"dep $2=$1","context":{"id":"example","digest":"4f1c104a8cf78e3e9473175f1281acff8bc71be68deac8f1777b840f00226414"}}

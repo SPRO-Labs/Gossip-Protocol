@@ -46,4 +46,4 @@ python -m reference.gp human 'obs inventory=120; dep dispatch=inspection'
 python -m unittest discover -s tests -v
 ```
 
-The Python reference is an executable grammar/semantic oracle, not a production transport, automatic natural-language translator, or authorization engine. The Rust workspace implements the typed GP-A core. Run its public fixtures and Python differential tests with `cargo test --workspace --locked` (Rust and Python 3 required). GP-X and envelope handling are currently available through the Python reference.
+The Python reference is an executable grammar/semantic oracle, not a production transport, automatic natural-language translator, or authorization engine. The Rust workspace implements GP-A, verified GP-X, strict envelopes, negotiation and human rendering. Run the conformance tests with `cargo test --workspace --locked` (Rust and Python 3 required). The [Rust CLI and SDK guide](docs/RUST-SDK.md) documents the offline commands and binding example.

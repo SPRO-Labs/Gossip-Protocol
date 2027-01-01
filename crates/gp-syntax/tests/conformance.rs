@@ -81,3 +81,13 @@ fn public_cross_domain_examples() {
         }
     }
 }
+
+#[test]
+fn canonical_encoding_keeps_a_full_body_within_limit() {
+    let body = format!("note x=y;note y=\"{}\"", "a ".repeat((MAX_BODY - 18) / 2));
+    assert_eq!(body.len(), MAX_BODY);
+    let records = parse_a(&body).unwrap();
+    let canonical = encode_a(&records);
+    assert_eq!(canonical.len(), MAX_BODY);
+    assert_eq!(parse_a(&canonical).unwrap(), records);
+}
