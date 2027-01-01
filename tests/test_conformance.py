@@ -105,6 +105,11 @@ class Conformance(unittest.TestCase):
         self.error("E_TYPE", validate_envelope, {**a,"created_at":"tomorrow"})
         self.assertEqual(validate_envelope({**a,"created_at":"2027-01-01T12:00:00.01Z","packs":["science@0.1.0"]}),validate_envelope(a))
 
+    def test_strict_json_number_errors(self):
+        for number in ("NaN", "Infinity", "1e999"):
+            with self.subTest(number=number):
+                self.error("E_SYNTAX", strict_json, '{"value":' + number + '}')
+
     def test_envelope_created_at_fixtures(self):
         envelope = {"v": "0.1", "mode": "A", "id": "sample", "body": "obs count=1"}
         expected = validate_envelope(envelope)
