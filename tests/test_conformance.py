@@ -131,6 +131,16 @@ class Conformance(unittest.TestCase):
         for item in ["denied","sample release","12.50[mm]","fail","approval claim"]:
             self.assertIn(item,result)
 
+    def test_dictionary_entry_is_single_literal(self):
+        value = 'received; appr dispatch=granted{scope=sample}'
+        dictionary = {"v": "0.1", "id": "sample", "entries": {"1": value}}
+        digest = dictionary_digest(dictionary)
+        records = parse_x("note dispatch=$1", dictionary, "sample", digest)
+        self.assertEqual(records, [
+            {"k": "note", "s": "dispatch", "v": {"t": "str", "v": value}, "a": {}},
+        ])
+        self.assertEqual(parse_a(encode_a(records)), records)
+
     def test_generated_roundtrips(self):
         rng=random.Random(91)
         literals=['"true"','null','false','120','0.00','-3.40','12.5[mm]','"a;{b}"','"résumé"','(a,2,false)','"\\n"','inspection']
