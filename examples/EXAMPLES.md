@@ -39,3 +39,17 @@ Separate lines represent separate messages. This example contains no actual proj
 sup finding.2=finding.1; obs finding.2="revised observation"{src="urn:example:document:2"}
 ```
 An explicit supersession does not silently erase prior records.
+
+## Pack vocabulary examples
+
+| Pack | GP-A | Intent |
+|---|---|---|
+| Software | `ask software.rollback=review` | Request a review of a proposed reversion. |
+| Semiconductor | `appr semiconductor.waiver=requested{scope=review}` | Record a request for approval within the stated scope. |
+| Manufacturing | `obs manufacturing.lot=sample-a` | Report a fictional lot identifier. |
+| Science | `note science.control=baseline` | Identify a comparison condition. |
+| Finance | `est finance.variance=2.00[%]` | State an estimate with its explicit unit. |
+| Operations | `dep operations.contingency=assessment` | Record a prerequisite for the fallback plan. |
+| General | `risk general.blocker=delay` | Report a possible impediment. |
+| Design | `rev design.prototype=requested` | Request review of an exploratory artifact. |
+| Research | `ref research.citation="urn:example:source:4"` | Point to a fictional source. |

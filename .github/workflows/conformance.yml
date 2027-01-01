@@ -35,3 +35,14 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install nightly --profile minimal
+      - run: cargo +nightly install cargo-fuzz --version 0.13.2 --locked
+      - name: Exercise GP-A round trips
+        run: |
+          corpus="$(mktemp -d)"
+          cp fuzz/seeds/* "$corpus/"
+          cargo +nightly fuzz run gp_a "$corpus" -- -seed=231 -runs=10000 -max_len=65537

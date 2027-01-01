@@ -1,0 +1,1 @@
+note "東京"=(false,(),1.00,"\u0000"); lim stock=12 [mm]{op=le}
