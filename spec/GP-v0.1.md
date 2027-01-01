@@ -16,19 +16,19 @@ GP expresses high-density collaborative messages independent of transport, infra
 
 For interoperability the JSON object in envelope.schema.json is the baseline. Transport bindings MAY provide equivalent typed envelopes; values MUST match the canonical semantics. Encoding is UTF-8, no BOM. Required fields: v ("0.1"), mode ("A" or "X"), id (opaque unique string scoped to the issuing principal), body (record text). X also requires context (id and SHA-256 digest); A MUST NOT carry it. Optional thread, reply_to, sender, recipient, created_at (RFC 3339 date-time, excluding leap seconds) and packs provide correlation, claims of identity and vocabulary references. ID is at most 256 Unicode scalar values. A claimed sender is not authenticated identity.
 
-An implementation MUST reject unknown versions/modes, malformed envelopes, duplicate JSON keys, unknown mandatory extensions, bodies over 65536 UTF-8 bytes, more than 256 records, more than 32 attributes per record or nesting depth above 8. The baseline envelope allows only declared fields; negotiate later extensions rather than ignoring them. An application MAY enforce tighter resource constraints, reporting a clear error. It MUST NOT silently discard data.
+An implementation MUST reject unknown versions/modes, malformed envelopes, duplicate JSON keys, unknown envelope fields, bodies over 65536 UTF-8 bytes, more than 256 records, more than 32 attributes per record or nesting depth above 8. Negotiate new envelope fields before using them. Body vocabulary follows the extension rules in §8. An application MAY enforce tighter resource constraints, reporting a clear error. It MUST NOT silently discard data.
 
 Message IDs are scoped per authenticated issuer; do not infer global uniqueness. Idempotency, replay protection, delivery, expiry, confidentiality, authentication, retention, and access control are the responsibility of transport/application bindings.
 
 ## 4. Body and records
 
-See grammar.ebnf. The abstract record is (kind, subject, typed value, metadata), ordered in a nonempty list. Whitespace outside quoted strings is insignificant between tokens; separating kind and subject requires at least one ASCII space, tab or newline. Semicolon separates records; optional terminal semicolon is allowed. Comments are not part of grammar. No operator precedence or implicit mathematics: expressions are quoted data, or structured records.
+See grammar.ebnf. The abstract record is (kind, subject, typed value, metadata), ordered in a nonempty list. ASCII space, tab, line feed and carriage return are whitespace outside quoted strings. At least one of these characters MUST separate kind and subject. Semicolon separates records; optional terminal semicolon is allowed. Comments are not part of grammar. No operator precedence or implicit mathematics: expressions are quoted data, or structured records.
 
 Example:
 
     obs stock=120{src="urn:example:count:7"}; lim stock=100{op=ge}; dep dispatch=inspection
 
-Core kinds and common fields are registered in core-registry.json. Metadata keys are unique within a record. Core keys are unqualified; unregistered keys require a namespaced syntax (e.g. mfg.batch). Unknown mandatory domain semantics must be treated as opaque, not guessed or acted upon; retain the value for round-trip and report the unknown vocabulary. Domain packs cannot redefine core names or grammar.
+Core kinds and common fields are registered in core-registry.json. Metadata keys are unique within a record. Core kinds and keys are unqualified. Extension kinds and keys MUST use the qualified spelling defined in §8. Domain packs cannot redefine core names or grammar.
 
 ## 5. Typed values
 
@@ -57,7 +57,7 @@ GP-X negotiation: advertise supported protocol versions, modes, relevant pack ID
 
 ## 8. Extensions and references
 
-Identifiers are case-sensitive. Qualified names use a registered lowercase namespace followed by a dot and local name. Each domain pack provides an ID, version, descriptions, type expectations, examples and test cases. It is a vocabulary, not a hidden change to syntax or approval semantics. Scoped project aliases must never leak across projects. The envelope pack list declares exact name@version. A reference may be any explicit URI or identifier scoped by an application; include stable revision or digest when citing a changing artifact. A bare ticket number is only meaningful within an explicitly identified project. Implementations MUST NOT fetch arbitrary references automatically without authorization and validation.
+Identifiers are case-sensitive. A qualified name consists of a namespace starting with an ASCII lowercase letter and continuing with ASCII lowercase letters, digits or hyphens, followed by a dot and a local name matching `name` in grammar.ebnf. Core parsers MUST preserve syntactically valid qualified kinds and keys as opaque data when their definitions are unavailable. Consumers MUST report unsupported vocabulary before relying on its meaning. A consumer that requires those semantics MUST refuse to act until it has the applicable definition. Each domain pack provides an ID, version, descriptions, type expectations, examples and test cases. It is a vocabulary, not a hidden change to syntax or approval semantics. Scoped project aliases must never leak across projects. The envelope pack list declares exact name@version. A reference may be any explicit URI or identifier scoped by an application; include stable revision or digest when citing a changing artifact. A bare ticket number is only meaningful within an explicitly identified project. Implementations MUST NOT fetch arbitrary references automatically without authorization and validation.
 
 ## 9. Error and fallback
 

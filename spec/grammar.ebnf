@@ -13,6 +13,8 @@ quantity    = decimal, ws, "[", unit, "]" ;
 decimal     = [ "-" ], ( "0" | nonzero, { digit } ), [ ".", digit, { digit } ] ;
 alias       = "$", nonzero, { digit } ;
 name        = letter, { letter | digit | "_" | "-" | "." } ;
+qualified   = lower, { lower | digit | "-" }, ".", name ;
+lower       = "a".."z" ;
 unit        = unit_char, { unit_char } ;
 unit_char   = letter | digit | "%" | "." | "/" | "^" | "*" | "_" | "-" ;
 letter      = "A".."Z" | "a".."z" ;
@@ -23,4 +25,4 @@ ws1         = ( " " | TAB | LF | CR ), ws ;
 quoted      = JSON_STRING ;
 (* value bare names true,false,null resolve to bool/bool/null; subject names
    always string. Full input must be consumed. Record kinds and attrs must
-   conform to registry or extension rules. Empty attr blocks disallowed. *)
+   be core names in the registry or match qualified in full. Empty attr blocks disallowed. *)
