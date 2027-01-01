@@ -74,6 +74,22 @@ class Conformance(unittest.TestCase):
         self.error("E_TYPE", validate_envelope, {**a,"created_at":"tomorrow"})
         self.assertEqual(validate_envelope({**a,"created_at":"2027-01-01T12:00:00.01Z","packs":["science@0.1.0"]}),validate_envelope(a))
 
+    def test_envelope_created_at_fixtures(self):
+        envelope = {"v": "0.1", "mode": "A", "id": "sample", "body": "obs count=1"}
+        expected = validate_envelope(envelope)
+        for case in FIXTURES["created_at_valid"]:
+            with self.subTest(case=case["id"]):
+                self.assertEqual(
+                    validate_envelope({**envelope, "created_at": case["timestamp"]}),
+                    expected,
+                )
+        for case in FIXTURES["created_at_invalid"]:
+            with self.subTest(case=case["id"]):
+                self.error(
+                    case["code"], validate_envelope,
+                    {**envelope, "created_at": case["timestamp"]},
+                )
+
     def test_h_retains_critical_fields(self):
         result=render_h(parse_a('appr release=denied{scope="sample release"}; obs length=12.50[mm]; val test=fail'))
         for item in ["denied","sample release","12.50[mm]","fail","approval claim"]:
